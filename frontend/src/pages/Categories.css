@@ -1,0 +1,264 @@
+/* CATEGORIES THEME */
+.categories-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 30px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 10% 15%, rgba(249, 115, 22, 0.16), transparent 38%),
+    radial-gradient(ellipse at 90% 85%, rgba(244, 63, 94, 0.12), transparent 38%),
+    linear-gradient(135deg, #17110f, #251713 55%, #17151b);
+  animation: categoryEnter 0.7s ease both;
+}
+
+.categories-page::before,
+.categories-page::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.22;
+  z-index: -1;
+  pointer-events: none;
+  animation: categoryGlow 13s ease-in-out infinite alternate;
+}
+
+.categories-page::before {
+  background: #f97316;
+  top: -100px;
+  left: -100px;
+}
+
+.categories-page::after {
+  background: #f43f5e;
+  right: -100px;
+  bottom: -100px;
+  animation-delay: 2s;
+}
+
+.categories-page .section-kicker {
+  color: #fdba74;
+}
+
+.categories-page h1 {
+  color: #fff7ed;
+}
+
+.categories-page p {
+  color: #c5aaa0;
+}
+
+@keyframes categoryEnter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes categoryGlow {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-30px, 35px) scale(1.2); }
+}
+
+/* =========================================
+   NEXUS CATEGORY ANALYTICS
+   LIGHT GREEN THEME
+========================================= */
+
+.categories-page {
+  --cat-bg: #E8F5E9;
+  --cat-card: #F4FAF4;
+  --cat-accent: #26966F;
+  --cat-accent-dark: #187653;
+  --cat-ribbon: #A8D5B5;
+  --cat-text: #203B2D;
+  --cat-muted: #617B68;
+  --cat-border: #C5DEC9;
+
+  background:
+    radial-gradient(ellipse at 10% 15%, rgba(168, 213, 181, 0.35), transparent 38%),
+    radial-gradient(ellipse at 90% 85%, rgba(38, 150, 111, 0.12), transparent 38%),
+    linear-gradient(135deg, #E8F5E9, #F0F8F0 55%, #E1F1E5) !important;
+
+  color: var(--cat-text) !important;
+}
+
+/* Remove old orange and pink glow */
+.categories-page::before {
+  background: #A8D5B5 !important;
+}
+
+.categories-page::after {
+  background: #26966F !important;
+}
+
+/* Heading */
+.categories-page h1,
+.categories-page h2,
+.categories-page h3 {
+  color: #173D30 !important;
+}
+
+.categories-page p {
+  color: #617B68 !important;
+}
+
+.categories-page .section-kicker {
+  color: #187653 !important;
+  font-weight: 800;
+}
+
+/* Summary cards */
+.categories-page .stat-card,
+.categories-page .analytics-card,
+.categories-page .category-stat-card,
+.categories-page .summary-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #F8FCF8, #E8F5E9) !important;
+  border: 1px solid #C5DEC9 !important;
+  border-radius: 19px !important;
+  box-shadow: 0 8px 22px rgba(37, 87, 56, 0.07);
+  color: #203B2D !important;
+  transition: all 0.25s ease;
+}
+
+.categories-page .stat-card:hover,
+.categories-page .analytics-card:hover,
+.categories-page .category-stat-card:hover,
+.categories-page .summary-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 13px 26px rgba(37, 87, 56, 0.12);
+}
+
+/* Decorative card ribbons */
+.categories-page .stat-card::before,
+.categories-page .analytics-card::before,
+.categories-page .category-stat-card::before,
+.categories-page .summary-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, #26966F, #A8D5B5, #D5EBDD);
+}
+
+/* Card text */
+.categories-page .stat-card *,
+.categories-page .analytics-card *,
+.categories-page .category-stat-card *,
+.categories-page .summary-card * {
+  color: #203B2D;
+}
+
+.categories-page .stat-value,
+.categories-page .stat-number,
+.categories-page .stat-card h2 {
+  color: #187653 !important;
+  font-weight: 800 !important;
+}
+
+.categories-page .stat-label,
+.categories-page .stat-card p {
+  color: #617B68 !important;
+}
+
+/* Product distribution and category mix panels */
+.categories-page .analytics-panel,
+.categories-page .chart-card,
+.categories-page .distribution-card,
+.categories-page .category-panel {
+  background: linear-gradient(145deg, #F7FCF7, #EAF5EC) !important;
+  border: 1px solid #C5DEC9 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 24px rgba(37, 87, 56, 0.06);
+  color: #203B2D !important;
+}
+
+/* Chart typography */
+.categories-page .recharts-text {
+  fill: #526D59 !important;
+}
+
+.categories-page .recharts-cartesian-grid line {
+  stroke: #D4E6D7 !important;
+}
+
+/* Category cards */
+.categories-page .category-card,
+.categories-page .category-item {
+  background: #F4FAF4 !important;
+  border: 1px solid #C5DEC9 !important;
+  border-radius: 18px !important;
+  color: #203B2D !important;
+  transition: all 0.25s ease;
+}
+
+.categories-page .category-card:hover,
+.categories-page .category-item:hover {
+  background: #E4F3E8 !important;
+  border-color: #8FC9A0 !important;
+  transform: translateY(-3px);
+}
+
+/* Category code */
+.categories-page .category-code,
+.categories-page .category-badge {
+  background: #DCEFE0 !important;
+  color: #187653 !important;
+  border: 1px solid #B8DCC1 !important;
+  font-weight: 800;
+}
+
+/* Buttons */
+.categories-page button {
+  transition: all 0.2s ease;
+}
+
+.categories-page .business-primary-btn,
+.categories-page .primary-btn,
+.categories-page .add-category-btn {
+  background: linear-gradient(135deg, #26966F, #187653) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 5px 14px rgba(38, 150, 111, 0.18);
+}
+
+.categories-page .business-primary-btn:hover,
+.categories-page .primary-btn:hover,
+.categories-page .add-category-btn:hover {
+  background: #145F45 !important;
+  transform: translateY(-2px);
+}
+
+/* Refresh button */
+.categories-page .refresh-btn {
+  background: #F4FAF4 !important;
+  color: #187653 !important;
+  border: 1px solid #C5DEC9 !important;
+}
+
+/* Inputs */
+.categories-page input,
+.categories-page select {
+  background: #F4FAF4 !important;
+  color: #203B2D !important;
+  border: 1px solid #C5DEC9 !important;
+}
+
+.categories-page input:focus,
+.categories-page select:focus {
+  border-color: #26966F !important;
+  box-shadow: 0 0 0 3px rgba(38, 150, 111, 0.12) !important;
+  outline: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .categories-page {
+    padding: 20px 14px;
+  }
+}
