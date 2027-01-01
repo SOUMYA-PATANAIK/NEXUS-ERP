@@ -28,23 +28,31 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# Create upload directory
 Path("uploads/products").mkdir(parents=True, exist_ok=True)
 
+# Static files
 app.mount(
     "/uploads",
     StaticFiles(directory="uploads"),
     name="uploads"
 )
 
-app.include_router(product_tools.router, prefix="/api")
-
+# CORS Configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://nexus-erp-g92e.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# API Routes
+app.include_router(product_tools.router, prefix="/api")
 
 app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
 app.include_router(departments.router, prefix="/api/departments", tags=["Departments"])
